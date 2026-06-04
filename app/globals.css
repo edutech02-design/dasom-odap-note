@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff0f5;
+  --foreground: #5c2d44;
+  --pink-primary: #ff6b8a;
+  --pink-light: #ffb7c5;
+  --pink-pale: #ffd6e3;
+  --card-bg: rgba(255, 255, 255, 0.88);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #fff0f5 0%, #ffe8f0 40%, #ffd6e3 100%);
+  color: #5c2d44;
+  font-family: 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 28px rgba(255, 107, 138, 0.13), 0 2px 8px rgba(255, 107, 138, 0.08);
+  border: 2px solid rgba(255, 183, 197, 0.5);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff85a1, #ff6b8a);
+  color: white;
+  font-weight: 800;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 4px 16px rgba(255, 107, 138, 0.45);
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff6b8a, #ff4d70);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 107, 138, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.subject-btn {
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 0.875rem;
+  transition: all 0.18s;
+  cursor: pointer;
+  border: 2.5px solid;
+  min-width: 68px;
+}
+
+.subject-btn:hover {
+  transform: scale(1.08);
+}
+
+@keyframes floatStrawberry {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.72; }
+  50%  { transform: translateY(-28px) rotate(10deg) scale(1.06); opacity: 0.45; }
+  100% { transform: translateY(-100vh) rotate(-12deg) scale(0.75); opacity: 0; }
+}
+
+.berry-float {
+  position: fixed;
+  bottom: -80px;
+  animation: floatStrawberry linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes starSpin {
+  0%   { transform: rotate(0deg) scale(1);    opacity: 0.75; }
+  40%  { transform: rotate(25deg) scale(1.08); opacity: 0.55; }
+  100% { transform: rotate(-10deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes starDrift {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 0.8; }
+  50%  { transform: translateY(-15px) rotate(18deg); opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(-15deg); opacity: 0; }
+}
+
+.star-float {
+  position: fixed;
+  bottom: -60px;
+  animation: starDrift linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s ease-out forwards;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  border: 3px solid rgba(255, 107, 138, 0.2);
+  border-top-color: #ff6b8a;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  animation: spin 0.75s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.bnd-badge {
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.chiikawa-deco {
+  animation: bounce-soft 2.8s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-8px); }
+}
+
+@keyframes sway2 {
+  0%, 100% { transform: rotate(4deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-6px); }
+}
+
+@keyframes float-char {
+  0%   { transform: translateY(0) scale(1); opacity: 0.92; }
+  50%  { transform: translateY(-10px) scale(1.04); opacity: 0.75; }
+  100% { transform: translateY(0) scale(1); opacity: 0.92; }
+}
+
+.chiikawa-sway  { animation: sway  3.2s ease-in-out infinite; }
+.chiikawa-sway2 { animation: sway2 3.8s ease-in-out infinite; }
+.chiikawa-float { animation: float-char 4s ease-in-out infinite; }
